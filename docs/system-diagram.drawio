@@ -235,7 +235,10 @@
         <mxCell id="nCLH_aR0M33RDz6-63qY-88" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Exit" vertex="1">
           <mxGeometry height="30" width="60" x="395" y="420" as="geometry" />
         </mxCell>
-        <mxCell id="0AcV3sPNO7x5hOMg7oqx-2" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;width=26;endSize=6;entryX=0.44;entryY=-0.004;entryDx=0;entryDy=0;" value="">
+        <mxCell id="0AcV3sPNO7x5hOMg7oqx-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Compare monthly spending." vertex="1">
+          <mxGeometry height="60" width="120" x="370" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="NrPBCZUIRt4kfp_hXgXp-2" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;width=26;endSize=6;entryX=0.44;entryY=-0.004;entryDx=0;entryDy=0;" value="">
           <mxGeometry height="50" relative="1" width="50" x="-0.6334" as="geometry">
             <Array as="points">
               <mxPoint x="604.52" y="560" />
@@ -244,8 +247,18 @@
             <mxPoint x="605.4723809523807" y="620" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0AcV3sPNO7x5hOMg7oqx-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Compare monthly spending." vertex="1">
-          <mxGeometry height="60" width="120" x="545" y="620" as="geometry" />
+        <mxCell id="NrPBCZUIRt4kfp_hXgXp-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="End FinTrack.&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="547" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="NrPBCZUIRt4kfp_hXgXp-4" edge="1" parent="1" source="ge2_oFcxbttEuH1GnJ5b-6" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=1;exitDx=0;exitDy=0;" target="0AcV3sPNO7x5hOMg7oqx-3" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6429" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="360" />
+              <mxPoint x="330" y="410" />
+            </Array>
+            <mxPoint x="210" y="430" as="sourcePoint" />
+            <mxPoint x="260" y="380" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
