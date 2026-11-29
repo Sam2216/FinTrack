@@ -1,3 +1,8 @@
+import java.math.BigDecimal;
+import java.time.YearMonth;
+import java.time.format.DateTimeParseException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class FinTrack {
@@ -5,6 +10,8 @@ public class FinTrack {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
+Map<YearMonth, BigDecimal> budgets = new HashMap<>();
+        
         while (running) {
             System.out.println("\nFinTrack");
             System.out.println("1. Set monthly budget");
@@ -21,13 +28,33 @@ public class FinTrack {
                     running = false;
                     break;
                 case "1":
-                case "2":
-                case "3":
-                case "4":
-                    System.out.println("This action is coming next.");
-                    break;
-                default:
-                    System.out.println("Choose a number from 0 to 4.");
+    try {
+        System.out.print("Month (YYYY-MM): ");
+        YearMonth month = YearMonth.parse(scanner.nextLine().trim());
+
+        System.out.print("Budget amount (example: 500.00): ");
+        BigDecimal amount = new BigDecimal(scanner.nextLine().trim());
+
+        if (amount.signum() < 0 || amount.scale() > 2) {
+            System.out.println(
+                "Use a nonnegative amount with at most two decimal places."
+            );
+            break;
+        }
+
+        budgets.put(month, amount);
+        System.out.println(
+            "Budget for " + month + ": $" + amount.setScale(2)
+        );
+    } catch (DateTimeParseException | NumberFormatException e) {
+        System.out.println("Invalid month or amount. Please try again.");
+    }
+    break;
+case "2":
+case "3":
+case "4":
+    System.out.println("This action is coming next.");
+    break;
             }
         }
 
