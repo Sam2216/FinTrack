@@ -119,14 +119,50 @@ public class FinTrack {
                     break;
 
                 case "4":
-                    System.out.println("This action is coming next.");
-                    break;
+    try {
+        System.out.print("Month (YYYY-MM): ");
+        YearMonth month =
+            YearMonth.parse(scanner.nextLine().trim());
 
-                default:
-                    System.out.println("Choose a number from 0 to 4.");
-                    break;
+        BigDecimal totalIncome = BigDecimal.ZERO;
+        BigDecimal totalExpenses = BigDecimal.ZERO;
+
+        for (Transaction transaction : transactions) {
+            if (YearMonth.from(transaction.getDate()).equals(month)) {
+                if (transaction.isIncome()) {
+                    totalIncome =
+                        totalIncome.add(transaction.getAmount());
+                } else {
+                    totalExpenses =
+                        totalExpenses.add(transaction.getAmount());
+                }
             }
         }
+
+        System.out.println("\nSummary for " + month);
+        System.out.println("Income: $" + totalIncome.setScale(2));
+        System.out.println("Expenses: $" + totalExpenses.setScale(2));
+
+        BigDecimal budget = budgets.get(month);
+
+        if (budget == null) {
+            System.out.println("No budget set for this month.");
+        } else {
+            BigDecimal remaining = budget.subtract(totalExpenses);
+
+            System.out.println("Budget: $" + budget.setScale(2));
+            System.out.println(
+                "Remaining budget: $" + remaining.setScale(2)
+            );
+
+            if (remaining.signum() < 0) {
+                System.out.println("Warning: You are over budget!");
+            }
+        }
+    } catch (DateTimeParseException e) {
+        System.out.println("Invalid month. Use YYYY-MM.");
+    }
+    break;
 
         scanner.close();
         System.out.println("Goodbye!");
