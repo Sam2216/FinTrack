@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class FinTrack {
     public static void main(String[] args) {
@@ -15,6 +16,15 @@ public class FinTrack {
 
         Map<YearMonth, BigDecimal> budgets = new HashMap<>();
         List<Transaction> transactions = new ArrayList<>();
+
+        try {
+            DataStore.load(budgets, transactions);
+        } catch (IOException e) {
+            System.out.println("Could not load records: " + e.getMessage());
+            System.out.println("Saved files were left unchanged.");
+            scanner.close();
+            return;
+        }
 
         while (running) {
             System.out.println("\nFinTrack");
@@ -197,6 +207,31 @@ public class FinTrack {
             }
         }
 
+ boolean saved = false;
+
+        while (!saved) {
+            try {
+                DataStore.save(budgets, transactions);
+                saved = true;
+                System.out.println("Records saved.");
+            } catch (IOException e) {
+                System.out.println(
+                    "Could not save records: " + e.getMessage()
+                );
+                System.out.print(
+                    "Press Enter to retry, or type discard to exit "
+                    + "without saving: "
+                );
+
+                if (!scanner.hasNextLine()
+                        || scanner.nextLine().trim()
+                            .equalsIgnoreCase("discard")) {
+                    System.out.println("Changes were not saved.");
+                    break;
+                }
+            }
+        }
+        
         scanner.close();
         System.out.println("Goodbye!");
     }
