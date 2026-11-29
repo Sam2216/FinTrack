@@ -32,6 +32,7 @@ public class FinTrack {
             System.out.println("2. Add expense");
             System.out.println("3. Add income");
             System.out.println("4. View monthly summary");
+            System.out.println("5. Compare monthly spending");
             System.out.println("0. Exit");
             System.out.print("Choose an action: ");
 
@@ -199,9 +200,76 @@ public class FinTrack {
                     }
                     break;
 
+
+                case "5":
+                    try {
+                        System.out.print("First month (YYYY-MM): ");
+                        YearMonth first =
+                            YearMonth.parse(scanner.nextLine().trim());
+
+                        System.out.print("Second month (YYYY-MM): ");
+                        YearMonth second =
+                            YearMonth.parse(scanner.nextLine().trim());
+
+                        if (first.equals(second)) {
+                            System.out.println(
+                                "Choose two different months."
+                            );
+                            break;
+                        }
+
+                        BigDecimal firstTotal = BigDecimal.ZERO;
+                        BigDecimal secondTotal = BigDecimal.ZERO;
+
+                        for (Transaction transaction : transactions) {
+                            if (transaction.isIncome()) {
+                                continue;
+                            }
+
+                            YearMonth month =
+                                YearMonth.from(transaction.getDate());
+
+                            if (month.equals(first)) {
+                                firstTotal = firstTotal.add(
+                                    transaction.getAmount()
+                                );
+                            } else if (month.equals(second)) {
+                                secondTotal = secondTotal.add(
+                                    transaction.getAmount()
+                                );
+                            }
+                        }
+
+                        System.out.println(
+                            first + " expenses: $"
+                            + firstTotal.setScale(2)
+                        );
+                        System.out.println(
+                            second + " expenses: $"
+                            + secondTotal.setScale(2)
+                        );
+
+                        BigDecimal difference =
+                            secondTotal.subtract(firstTotal);
+
+                        System.out.println(
+                            "Change (second minus first): $"
+                            + difference.setScale(2)
+                        );
+                        System.out.println(
+                            "Positive means more spending; "
+                            + "negative means less."
+                        );
+                    } catch (DateTimeParseException e) {
+                        System.out.println(
+                            "Invalid month. Use YYYY-MM."
+                        );
+                    }
+                    break;
+                    
                 default:
                     System.out.println(
-                        "Choose a number from 0 to 4."
+                        "Choose a number from 0 to 5."
                     );
                     break;
             }
