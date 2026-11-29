@@ -1,21 +1,21 @@
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 public class FinTrack {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
-Map<YearMonth, BigDecimal> budgets = new HashMap<>();
-List<Transaction> transactions = new ArrayList<>();
-        
+        Map<YearMonth, BigDecimal> budgets = new HashMap<>();
+        List<Transaction> transactions = new ArrayList<>();
+
         while (running) {
             System.out.println("\nFinTrack");
             System.out.println("1. Set monthly budget");
@@ -31,72 +31,102 @@ List<Transaction> transactions = new ArrayList<>();
                 case "0":
                     running = false;
                     break;
+
                 case "1":
-    try {
-        System.out.print("Month (YYYY-MM): ");
-        YearMonth month = YearMonth.parse(scanner.nextLine().trim());
+                    try {
+                        System.out.print("Month (YYYY-MM): ");
+                        YearMonth month =
+                            YearMonth.parse(scanner.nextLine().trim());
 
-        System.out.print("Budget amount (example: 500.00): ");
-        BigDecimal amount = new BigDecimal(scanner.nextLine().trim());
+                        System.out.print(
+                            "Budget amount (example: 500.00): "
+                        );
+                        BigDecimal amount =
+                            new BigDecimal(scanner.nextLine().trim());
 
-        if (amount.signum() < 0 || amount.scale() > 2) {
-            System.out.println(
-                "Use a nonnegative amount with at most two decimal places."
-            );
-            break;
-        }
+                        if (amount.signum() < 0 || amount.scale() > 2) {
+                            System.out.println(
+                                "Use a nonnegative amount with "
+                                + "at most two decimal places."
+                            );
+                            break;
+                        }
 
-        budgets.put(month, amount);
-        System.out.println(
-            "Budget for " + month + ": $" + amount.setScale(2)
-        );
-        
-    } catch (DateTimeParseException | NumberFormatException e) {
-        System.out.println("Invalid month or amount. Please try again.");
-    }
-    break;
-case "2":
-case "3":
-    try {
-        boolean income = choice.equals("3");
+                        budgets.put(month, amount);
+                        System.out.println(
+                            "Budget for " + month + ": $"
+                            + amount.setScale(2)
+                        );
+                    } catch (DateTimeParseException
+                             | NumberFormatException e) {
+                        System.out.println(
+                            "Invalid month or amount. Please try again."
+                        );
+                    }
+                    break;
 
-        System.out.print("Date (YYYY-MM-DD): ");
-        LocalDate date = LocalDate.parse(scanner.nextLine().trim());
+                case "2":
+                case "3":
+                    try {
+                        boolean income = choice.equals("3");
 
-        System.out.print("Amount (example: 25.50): ");
-        BigDecimal amount = new BigDecimal(scanner.nextLine().trim());
+                        System.out.print("Date (YYYY-MM-DD): ");
+                        LocalDate date =
+                            LocalDate.parse(scanner.nextLine().trim());
 
-        if (amount.signum() <= 0 || amount.scale() > 2) {
-            System.out.println(
-                "Use a positive amount with at most two decimal places."
-            );
-            break;
-        }
+                        System.out.print("Amount (example: 25.50): ");
+                        BigDecimal amount =
+                            new BigDecimal(scanner.nextLine().trim());
 
-        String category = "Income";
-        if (!income) {
-            System.out.print("Category (example: Food): ");
-            category = scanner.nextLine().trim();
+                        if (amount.signum() <= 0 || amount.scale() > 2) {
+                            System.out.println(
+                                "Use a positive amount with "
+                                + "at most two decimal places."
+                            );
+                            break;
+                        }
 
-            if (category.isEmpty() || category.contains("\t")) {
-                System.out.println(
-                    "Category cannot be empty or contain tabs."
-                );
-                break;
+                        String category = "Income";
+
+                        if (!income) {
+                            System.out.print("Category (example: Food): ");
+                            category = scanner.nextLine().trim();
+
+                            
+                            if (category.isEmpty()
+                                    || category.contains("\t")) {
+                                System.out.println(
+                                    "Category cannot be empty "
+                                    + "or contain tabs."
+                                );
+                                break;
+                            }
+                        }
+
+                        transactions.add(
+                            new Transaction(date, amount, category, income)
+                        );
+
+                        System.out.println(
+                            income ? "Income added." : "Expense added."
+                        );
+                    } catch (DateTimeParseException
+                             | NumberFormatException e) {
+                        System.out.println(
+                            "Invalid date or amount. Please try again."
+                        );
+                    }
+                    break;
+
+                case "4":
+                    System.out.println("This action is coming next.");
+                    break;
+
+                default:
+                    System.out.println("Choose a number from 0 to 4.");
+                    break;
             }
         }
-
-        transactions.add(
-            new Transaction(date, amount, category, income)
-        );
-        System.out.println(income ? "Income added." : "Expense added.");
-    } catch (DateTimeParseException | NumberFormatException e) {
-        System.out.println("Invalid date or amount. Please try again.");
-    }
-    break;
-case "4":
-    System.out.println("This action is coming next.");
-    break;
 
         scanner.close();
         System.out.println("Goodbye!");
