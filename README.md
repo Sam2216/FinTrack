@@ -1,6 +1,8 @@
 # FinTrack
 
-A Java terminal application for tracking income, expenses, and monthly budgets.
+A Java terminal application for tracking income, expenses, and monthly budgets. 
+
+Unlisted YOUTUBE VIDEO: https://www.youtube.com/watch?v=3QxB6QLayA4
 
 ## The Problem
 
